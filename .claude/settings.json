@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "outputStyle": "spotme-mentor",
+  "permissions": {
+    "allow": [
+      "Bash(./mvnw *)",
+      "Bash(./mvnw.cmd *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git branch *)",
+      "Bash(git show *)",
+      "Bash(docker ps *)"
+    ],
+    "ask": [
+      "Edit(/src/main/resources/db/migration/**)",
+      "Edit(/pom.xml)",
+      "Bash(git push *)",
+      "Bash(git checkout main *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard *)"
+    ]
+  }
+}
