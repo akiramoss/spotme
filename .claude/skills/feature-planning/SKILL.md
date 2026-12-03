@@ -1,41 +1,17 @@
 ---
 name: feature-planning
-description: Planifica una funcionalidad de SpotMe antes de escribir código — requisitos, modelo, diseño, ADRs y plan por fases (esqueleto Java → Spring → refinamiento). Úsalo al empezar una Beta o una feature nueva, o cuando haya que tomar una decisión de diseño.
-argument-hint: "[feature, p. ej. 'Beta 4 spot CRUD']"
+description: Planifica una issue de SpotMe antes de escribir código — tabla de criterios de F5, requisitos y ADR según sdlc/docs.md y el Plan publicado en la issue (F6). Úsalo al empezar una issue, una fase o una Beta.
+argument-hint: "[número de issue]"
 ---
 
-# Feature planning — $ARGUMENTS
+Issue: $ARGUMENTS
 
-Ciclo: UNDERSTAND → ANALYZE → MODEL → DESIGN → PLAN. Aquí NO se escribe código de producción.
-Esto es una conversación de diseño con el desarrollador: pregunta, deja que razone, y solo
-después confirma o corrige.
-
-## 1. Understand
-- Confirma la Beta y que la feature está en su alcance (tabla de CLAUDE.md, `scope-protection`).
-- Si no hay informe de estado reciente, usa el agente `project-state-reviewer`.
-- Pregunta lo que falte: actores, casos de uso, reglas de negocio, qué NO entra.
-
-## 2. Analyze
-- Casos de uso con camino feliz y errores (validación 400, no autenticado 401, ajeno 403/404,
-  no existe 404, conflicto 409).
-- Impacto en lo existente: entidades, migraciones, seguridad, tests.
-
-## 3. Model
-- Qué conceptos son clases/records/enums y cuáles no (no todo concepto es una entidad).
-- Responsabilidades por capa (controller / service / domain / repository / dto).
-- Pregunta al desarrollador antes de proponer: "¿dónde debería vivir la comprobación de ownership?".
-
-## 4. Design
-- Contrato REST (método, ruta bajo `/api/v1`, request/response DTO, códigos de estado).
-- Para cada decisión con alternativas reales, redacta un ADR con `adr-template.md` en
-  `docs/adr/NNNN-<titulo-kebab>.md` (numeración correlativa).
-- Diagramas como código (Mermaid) en `docs/architecture/` si aportan.
-
-## 5. Plan
-Escribe la spec con `spec-template.md` en `docs/specs/beta-<N>-<feature>.md`, incluyendo el plan
-dividido en las tres fases de `.claude/rules/beta-phases.md`: qué clases/métodos en Fase 1, qué
-anotaciones/migraciones/tests en Fase 2, qué refinamientos candidatos en Fase 3, y los commits
-previstos por fase. Marca qué piezas escribirá el desarrollador (las de decisión de diseño).
-
-Termina mostrando un resumen y pidiendo confirmación antes de empezar la Fase 1.
-Commit de la documentación: `docs(<scope>): add spec for ...` en una rama `docs/` o en la rama de la feature.
+1. Lee `sdlc/workflow.md` y `sdlc/planning.md` (si existe), y la issue con F2.
+2. Haz F5: qué existe ya, qué se pide y la tabla de criterios.
+3. Si la issue necesita requisitos o contratos que no existen, redáctalos según `sdlc/docs.md`
+   (D14-D17 para requisitos, D11-D13 para ADR, C1 para contratos) en un PR `docs` o en la rama de
+   la issue (F10). Un ADR solo si el desarrollador tomó la decisión (D11).
+4. Modo aprendizaje (E1 de PROJECT.md): en las decisiones de diseño abiertas, pregunta primero al
+   desarrollador qué haría y por qué; incorpora su respuesta al Plan.
+5. Publica el Plan en la issue (F6, F20) con el reparto por fase de E6-E8: qué piezas escribe el
+   desarrollador (`TODO(human)`), qué tests de T6 van primero y qué commits salen.
