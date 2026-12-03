@@ -34,3 +34,11 @@ build/
 
 ### Plugins ###
 .agentbridge/
+
+### Claude Code (personal) ###
+.claude/settings.local.json
+CLAUDE.local.md
+
+### SDLC (notas locales, nunca se commitean) ###
+.notas/
+.onboarding/
