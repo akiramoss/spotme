@@ -17,6 +17,5 @@ public enum Category {
     VIEWPOINT,
     SHOP,
     BEACH,
-    GYM,
     OTHER
 }
